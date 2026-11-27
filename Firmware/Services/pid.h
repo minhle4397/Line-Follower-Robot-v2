@@ -15,7 +15,7 @@ typedef struct {
     float prev_err; // state
 } Pid_t;
 
-void Pid_reset(Pid_t *p);
-float Pid_update(Pid_t *p, float err, float dt);
+void Pid_Reset(Pid_t *p);
+float Pid_Update(Pid_t *p, float err, float dt);
 
 #endif

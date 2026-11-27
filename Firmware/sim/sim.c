@@ -3,13 +3,13 @@
  * @brief software-in-the-loop simulation of the line follower
  * The result is a starting point for tuning
  * Usage: ./sim -> runs all scenarios, exit code 0 if all pass
- *        ./sim csv -> prints a CSV file for plotting
+ *        ./sim --csv -> prints a CSV file for plotting
  */
 
-#include "math.h"
-#include "stdbool.h"
-#include "stdio.h"
-#include "string.h"
+#include <math.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
 
 #include "app_config.h"
 #include "line_algo.h"
@@ -78,14 +78,14 @@ static bool run_scenario(const char *name, float y, float th, bool csv) {
         y += v * sinf(th) * APP_CTRL_DT_S;
 
         if (csv) {
-            printf("%.3f, %.3f, %d, %.0f, %.0f\n", (double)((float)k * APP_CTRL_DT_S),
+            printf("%.3f,%.3f,%d,%.0f,%.0f\n", (double)((float)k * APP_CTRL_DT_S),
                    (double)(y * 1000.0f), pos, (double)dl, (double)dr);
         }
     }
     const float err_mm = fabsf(y * 1000.0f);
     const bool ok = err_mm < PASS_ERROR_MM;
     if (!csv) {
-        printf("[%s] %-22s final error %.2f mm\n", ok ? "OK" : "FAIL", name, (double)err_mm);
+        printf("[%s] %-22s final error %.2f mm\n", ok ? " OK " : "FAIL", name, (double)err_mm);
     }
     return ok;
 }
