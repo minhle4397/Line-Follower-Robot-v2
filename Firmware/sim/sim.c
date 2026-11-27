@@ -49,7 +49,7 @@ static bool run_scenario(const char *name, float y, float th, bool csv) {
                    .kd = APP_STEER_KD,
                    .i_max = APP_STEER_I_MAX,
                    .out_max = APP_STEER_O_MAX};
-    Pid_reset(&steer);
+    Pid_Reset(&steer);
     if (csv) {
         printf("t,y_mm,pos,duty_l,duty_r\n");
     }
@@ -64,7 +64,7 @@ static bool run_scenario(const char *name, float y, float th, bool csv) {
                    (double)((float)k * APP_CTRL_DT_S));
             return false;
         }
-        const float u = Pid_update(&steer, (float)pos, APP_CTRL_DT_S);
+        const float u = Pid_Update(&steer, (float)pos, APP_CTRL_DT_S);
         float dl = (float)APP_BASE_SPEED + u;
         float dr = (float)APP_BASE_SPEED - u;
         dl = fminf(fmaxf(dl, -1000.0f), 1000.0f);

@@ -3,6 +3,7 @@
  */
 
 #include "pid.h"
+#include <stdbool.h>
 
 static float clampf(float x, float lim) {
     if (x > lim) {

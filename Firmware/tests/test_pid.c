@@ -45,5 +45,5 @@ void run_pid_tests(void) {
     RUN_TEST(test_anti_windup);
     RUN_TEST(test_derivative_on_error_change);
     RUN_TEST(test_invalid_dt_returns_zero);
-    RUN_TEST(test_no_derivative_kick_after_reset())
+    RUN_TEST(test_no_derivative_kick_after_reset);
 }

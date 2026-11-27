@@ -5,6 +5,8 @@
 #ifndef PID_H
 #define PID_H
 
+#include <stdbool.h>
+
 typedef struct {
     float kp;
     float ki;
