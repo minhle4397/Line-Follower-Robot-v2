@@ -5,15 +5,14 @@
 #ifndef PID_H
 #define PID_H
 
-typedef struct
-{
+typedef struct {
     float kp;
     float ki;
     float kd;
-    float i_max; //integral limit
-    float out_max; //output limit
-    float integ; //state
-    float prev_err; //state
+    float i_max;    // integral limit
+    float out_max;  // output limit
+    float integ;    // state
+    float prev_err; // state
 } Pid_t;
 
 void Pid_reset(Pid_t *p);

@@ -8,15 +8,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define LINE_N          5U //5 IR sensors
-#define LINE_ADC_MAX    4095U
-#define LINE_NORM_MAX   1000 //Normalized value range: 0...1000
-#define LINE_POS_MAX    2000 //Position weight range: -2000 -1000 0 +1000 +2000
+#define LINE_N 5U // 5 IR sensors
+#define LINE_ADC_MAX 4095U
+#define LINE_NORM_MAX 1000 // Normalized value range: 0...1000
+#define LINE_POS_MAX 2000  // Position weight range: -2000 -1000 0 +1000 +2000
 
-typedef struct{
+typedef struct {
     uint16_t min[LINE_N];
-    uint16_t max [LINE_N];
-    bool inverted; //true: line is darker in ADC terms than background
+    uint16_t max[LINE_N];
+    bool inverted; // true: line is darker in ADC terms than background
 } LineCal_t;
 
 void LineAlgo_CalReset(LineCal_t *cal, bool inverted);
