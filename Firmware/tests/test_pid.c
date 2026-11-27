@@ -34,10 +34,16 @@ static void test_invalid_dt_returns_zero(void) {
     Pid_Reset(&p);
     TEST_ASSERT_EQUAL_FLOAT(0.0f, Pid_Update(&p, 5.0f, 0.0f));
 }
+static void test_no_derivative_kick_after_reset(void) {
+    Pid_t p = {.kd = 1.0f, .out_max = 1e6f};
+    Pid_Reset(&p);
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, Pid_Update(&p, 1000.0f, 0.005f));
+}
 void run_pid_tests(void) {
     RUN_TEST(test_proportional_only);
     RUN_TEST(test_output_saturates);
     RUN_TEST(test_anti_windup);
     RUN_TEST(test_derivative_on_error_change);
     RUN_TEST(test_invalid_dt_returns_zero);
+    RUN_TEST(test_no_derivative_kick_after_reset())
 }

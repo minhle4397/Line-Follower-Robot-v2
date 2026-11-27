@@ -38,7 +38,6 @@ void LineAlgo_Normalize(const LineCal_t *cal, const uint16_t raw[LINE_N], int16_
  * @param pos -2000 (line under left-most sensor) ... +2000 (right-most)
  * @return false if no sensor sees the line (line lost)
  */
-
 bool LineAlgo_Position(const LineCal_t *cal, const uint16_t raw[LINE_N], int16_t *pos);
 
 /**Number of sensors whose normalized value is >= @p threshold */

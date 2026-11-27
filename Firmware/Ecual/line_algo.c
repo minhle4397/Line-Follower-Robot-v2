@@ -41,12 +41,15 @@ void LineAlgo_Normalize(const LineCal_t *cal, const uint16_t raw[LINE_N], int16_
         if (span > 0) {
             v = (((int32_t)raw[i] - (int32_t)cal->min[i]) * LINE_NORM_MAX) / span;
         }
-        if (v < 0)
+        if (v < 0) {
             v = 0;
-        if (v > LINE_NORM_MAX)
+        }
+        if (v > LINE_NORM_MAX) {
             v = LINE_NORM_MAX;
-        if (cal->inverted)
+        }
+        if (cal->inverted) {
             v = LINE_NORM_MAX - v;
+        }
 
         out[i] = (int16_t)v;
     }
@@ -76,8 +79,9 @@ uint8_t LineAlgo_CountActive(const LineCal_t *cal, const uint16_t raw[LINE_N], i
 
     LineAlgo_Normalize(cal, raw, norm);
     for (uint32_t i = 0U; i < LINE_N; i++) {
-        if (norm[i] >= threshold)
+        if (norm[i] >= threshold) {
             n++;
+        }
     }
     return n;
 }

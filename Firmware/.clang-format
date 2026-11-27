@@ -12,3 +12,4 @@ PointerAlignment: Right
 AlignConsecutiveAssignments: false
 AlignTrailingComments: true
 SortIncludes: false
+InsertBraces: true

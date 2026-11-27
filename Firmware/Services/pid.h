@@ -1,6 +1,6 @@
 /**
  * @file pid.h
- * @brief Discreate PID controller with integral anti-windup
+ * @brief Discrete PID controller with integral anti-windup
  */
 #ifndef PID_H
 #define PID_H
@@ -13,6 +13,7 @@ typedef struct {
     float out_max;  // output limit
     float integ;    // state
     float prev_err; // state
+    bool first;     // true sau Pid_Reset
 } Pid_t;
 
 void Pid_Reset(Pid_t *p);
