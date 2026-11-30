@@ -17,10 +17,12 @@ set(WARNINGS -Wall -Wextra -Wshadow -Wdouble-promotion -Werror)
 
 add_library(lf_logic STATIC
 ${ROOT}/Ecual/line_algo.c
+${ROOT}/Ecual/color_algo.c
 ${ROOT}/Services/pid.c
 ${ROOT}/Services/cmd.c
 ${ROOT}/Services/ring_buffer.c
-${ROOT}/Services/scheduler.c)
+${ROOT}/Services/scheduler.c
+${ROOT}/Services/debounce.c)
 target_include_directories(lf_logic PUBLIC ${ROOT}/Ecual ${ROOT}/Services)
 target_compile_options(lf_logic PRIVATE ${WARNINGS})
 
@@ -30,7 +32,9 @@ test_line_algo.c
 test_pid.c
 test_cmd.c
 test_ring_buffer.c
-test_scheduler.c)
+test_scheduler.c
+test_debounce.c
+test_color_algo.c)
 
 
 target_compile_options(unit_tests PRIVATE ${WARNINGS})

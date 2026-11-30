@@ -13,5 +13,7 @@ int main(void) {
     run_cmd_tests();
     run_ring_buffer_tests();
     run_scheduler_tests();
+    run_debounce_tests();
+    run_color_algo_tests();
     return UNITY_END();
 }
