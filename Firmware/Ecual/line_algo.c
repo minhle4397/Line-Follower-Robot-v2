@@ -56,7 +56,7 @@ void LineAlgo_Normalize(const LineCal_t *cal, const uint16_t raw[LINE_N], int16_
     }
 }
 
-static uint32_t size_index(uint32_t k, bool from_right){
+static uint32_t side_index(uint32_t k, bool from_right){
     return from_right? ((LINE_N -1U) - k) : k;
 }
 
@@ -75,12 +75,12 @@ static bool find_group(const int16_t norm[LINE_N], bool from_right, uint32_t *fi
     }
     uint32_t end = k;
     while(((end + 1U) < LINE_N) && ((end + 1U -k) < LINE_GROUP_MAX) &&
-            (norm[size_index(end+1U,from_right)] >= NOISE_FLOOR)){
+            (norm[side_index(end+1U,from_right)] >= NOISE_FLOOR)){
                 end++;
             }
     if(from_right){
-        *first = size_index(end, true);
-        *last = size_index(k,true);
+        *first = side_index(end, true);
+        *last = side_index(k,true);
     }
     else{
         *first = k;
