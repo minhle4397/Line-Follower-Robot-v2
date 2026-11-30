@@ -2,8 +2,13 @@
 """Plot a CSV trace from the simulation or from the car's telemetry.
 
 Usage:
-    ./build/host/sim --csv > sim.csv
-    python3 tools/plot_csv.py sim.csv t y_mm
+    ./build/host/sim --csv N > file.csv     # CSV trace of scenario N
+    python3 tools/plot_csv.py file.csv X_COL Y_COL [Y_COL ...]
+
+Example (scenario 3 = U-turn R500):
+    ./build/host/sim --csv 3 > uturn.csv && python3 tools/plot_csv.py uturn.csv s_m err_mm u
+
+Sim columns: t, s_m, err_mm, pos, u, duty_l, duty_r
 """
 import csv
 import sys
@@ -21,8 +26,12 @@ def main() -> int:
     if not rows:
         print("empty file")
         return 1
+    missing = [c for c in [x_col, *y_cols] if c not in rows[0]]
+    if missing:
+        print(f"unknown column(s): {missing}; available: {list(rows[0])}")
+        return 1
 
-    x = [float(r[x_col]) for r in rows]
+    x =[float(r[x_col]) for r in rows]
     for col in y_cols:
         plt.plot(x, [float(r[col]) for r in rows], label = col)
     plt.xlabel(x_col)
