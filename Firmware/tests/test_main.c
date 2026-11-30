@@ -15,5 +15,6 @@ int main(void) {
     run_scheduler_tests();
     run_debounce_tests();
     run_color_algo_tests();
+    run_mission_tests();
     return UNITY_END();
 }

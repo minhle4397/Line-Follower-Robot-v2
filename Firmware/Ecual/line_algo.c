@@ -67,7 +67,7 @@ static uint32_t side_index(uint32_t k, bool from_right){
 static bool find_group(const int16_t norm[LINE_N], bool from_right, uint32_t *first,
                         uint32_t *last){
     uint32_t k = 0U;
-    while ((k< LINE_N) && (norm[size_index(k, from_right)] < NOISE_FLOOR)) {
+    while ((k< LINE_N) && (norm[side_index(k, from_right)] < NOISE_FLOOR)) {
         k++;
     }
     if(k==LINE_N){

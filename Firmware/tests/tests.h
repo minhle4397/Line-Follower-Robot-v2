@@ -8,4 +8,5 @@ void run_ring_buffer_tests(void);
 void run_scheduler_tests(void);
 void run_debounce_tests(void);
 void run_color_algo_tests(void);
+void run_mission_tests(void);
 #endif
