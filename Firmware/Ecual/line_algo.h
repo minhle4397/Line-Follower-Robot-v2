@@ -13,6 +13,11 @@
 #define LINE_NORM_MAX 1000 // Normalized value range: 0...1000
 #define LINE_POS_MAX 2000  // Position weight range: -2000 -1000 0 +1000 +2000
 
+typedef enum {
+    LINE_BIAS_NONE = 0, //weighted average  of all sensors
+    LINE_BIAS_LEFT, //left-most line
+    LINE_BIAS_RIGHT //right-most line
+} LineBias_t;
 typedef struct {
     uint16_t min[LINE_N];
     uint16_t max[LINE_N];
@@ -40,6 +45,20 @@ void LineAlgo_Normalize(const LineCal_t *cal, const uint16_t raw[LINE_N], int16_
  */
 bool LineAlgo_Position(const LineCal_t *cal, const uint16_t raw[LINE_N], int16_t *pos);
 
+/**
+ * @brief Line position, choosing one line at a fork.
+ *
+ * LEFT / RIGHT: only the first group of adjacent active sensors, counted from
+ * that side, is used, so a second line on the other side is ignored.
+ * @return false if no sensor sees the line (@p pos is not written)
+ */
+bool LineAlgo_PositionBiased(const LineCal_t *cal, const uint16_t raw[LINE_N], LineBias_t bias, int16_t *pos);
+
+/**
+ * @brief Sum of the normalized values ("total blackness"), 0 ... LINE_N * 1000.
+ * A normal line gives ~1000-2000, a cross bar ~3000 or more.
+ */
+int32_t LineAlgo_SumNormalized(const LineCal_t *cal, const uint16_t raw[LINE_N]);
 /**Number of sensors whose normalized value is >= @p threshold */
 uint8_t LineAlgo_CountActive(const LineCal_t *cal, const uint16_t raw[LINE_N], int16_t threshold);
 
