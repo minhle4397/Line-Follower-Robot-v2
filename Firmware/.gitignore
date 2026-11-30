@@ -1,4 +1,20 @@
+# Build output
 build/
+*.elf
+*.bin
+*.hex
+*.map
+
+# Editor: share launch/tasks/extensions, keep personal settings local
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Tooling / generated data
+.cache/
+compile_commands.json
 tests/scratch_*
-.vscode/
 *.csv
+*.log
+__pycache__/
