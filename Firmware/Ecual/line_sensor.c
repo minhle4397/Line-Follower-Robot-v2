@@ -29,6 +29,7 @@ void LineSensor_Init(void) {
     s_calibrated = false;
     (void)HAL_ADCEx_Calibration_Start(&hadc1);
     (void)HAL_ADC_Start_DMA(&hadc1, (uint32_t *)s_dma, LINE_N);
+    __HAL_DMA_DISABLE_IT(hadc1.DMA_Handle, DMA_IT_TC | DMA_IT_HT);
 }
 
 void LineSensor_CalibrationStart(void) {
