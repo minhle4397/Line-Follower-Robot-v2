@@ -18,3 +18,4 @@ tests/scratch_*
 *.csv
 *.log
 __pycache__/
+HUONG_DAN.md
